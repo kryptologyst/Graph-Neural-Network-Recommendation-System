@@ -1,0 +1,56 @@
+# @package _global_
+defaults:
+  - _self_
+  - override /model: lightgcn
+  - override /data: synthetic
+  - override /train: default
+
+# Project configuration
+project_name: "gnn_recommendation"
+experiment_name: "recommendation_experiment"
+seed: 42
+
+# Device configuration
+device: auto  # auto, cuda, mps, cpu
+
+# Logging
+log_level: INFO
+log_dir: "logs"
+use_wandb: false
+wandb_project: "gnn-recommendation"
+
+# Paths
+data_dir: "data"
+assets_dir: "assets"
+checkpoint_dir: "checkpoints"
+
+# Model configuration
+model:
+  embedding_dim: 64
+  num_layers: 3
+  dropout: 0.1
+  use_bias: false
+
+# Data configuration  
+data:
+  num_users: 1000
+  num_items: 1000
+  num_interactions: 10000
+  train_ratio: 0.8
+  val_ratio: 0.1
+  test_ratio: 0.1
+  negative_sampling_ratio: 1.0
+
+# Training configuration
+train:
+  batch_size: 1024
+  learning_rate: 0.001
+  weight_decay: 1e-4
+  num_epochs: 100
+  early_stopping_patience: 10
+  eval_every: 5
+
+# Evaluation configuration
+eval:
+  top_k: [5, 10, 20]
+  metrics: ["ndcg", "recall", "precision", "hit_rate"]

@@ -1,0 +1,12 @@
+# @package train
+_target_: src.train.trainer.Trainer
+
+batch_size: 1024
+learning_rate: 0.001
+weight_decay: 1e-4
+num_epochs: 100
+early_stopping_patience: 10
+eval_every: 5
+save_every: 10
+optimizer: adam
+scheduler: cosine

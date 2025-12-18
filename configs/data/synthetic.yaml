@@ -1,0 +1,11 @@
+# @package data
+_target_: src.data.synthetic_dataset.SyntheticDataset
+
+num_users: 1000
+num_items: 1000
+num_interactions: 10000
+train_ratio: 0.8
+val_ratio: 0.1
+test_ratio: 0.1
+negative_sampling_ratio: 1.0
+seed: 42
